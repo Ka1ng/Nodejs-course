@@ -2,28 +2,36 @@ const http = require('http');
 const fs = require('fs');
 
 const server = http.createServer((req, res) => {
+
     let fileName;
-    let statusCode = 200; // Default is OK
     switch (req.url) {
         case '/':
             fileName = 'home.html';
+            res.statusCode = 200;
             break;
         
         case '/about':
             fileName = 'about.html';
+            res.statusCode = 200;
+            break;
+
+        case '/about-us':
+            res.statusCode = 301;
+            res.setHeader('Location', '/about');
             break;
 
         case '/contact':
             fileName = 'contact.html';
+            res.statusCode = 200;
             break;
             
         default:
             fileName = '404.html'; 
-            statusCode = 404; // Set status to "Not Found"
+            res.statusCode = 404; // Set status to "Not Found"
             break;
     }
+
     res.setHeader('Content-type', 'text/html');
-    res.statusCode = statusCode;
     fs.readFile('./views/' + fileName , (err, data) => {
         if (err) {
             console.log(err);
